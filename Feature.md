@@ -318,7 +318,7 @@ let config = {
     components: {
         list: {
             creator: class List {},
-            scope: ‘singleton’
+            scope: 'singleton'
         }
     }
 };
@@ -345,9 +345,39 @@ let config = {
 
 ## 组件实例化方式
 
+在实际开发场景中，创建实例的方式有构造函数和工厂，uioc对这两种创建方式都做了支持：通过组件配置项**isFactory**来设置组件的实例化方式。
+
 ### 构造函数创建
+
+构造函数创建是uioc的默认组件实例化方式，会在获取组件时，使用new操作符调用组件的creator，其返回值作为组件实例。
+
+```javascript
+let config = {
+    components: {
+        list: {
+            creator: class List {},
+            isFactory: false // 默认值，无需显示设置
+        }
+    }
+};
+```
+
 ### 工厂方法创建
-### 静态工厂方法创建
+
+工厂方法创建是指uioc在获取组件时，直接对组件的creator进行函数调用，其返回值作为组件实例。
+
+```javascript
+let config = {
+    components: {
+        list: {
+            creator: function () {
+                return {name: 'list'};
+            },
+            isFactory: true
+        }
+    }
+};
+```
 
 ## 重用已有配置
 
