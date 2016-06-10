@@ -341,7 +341,7 @@ let config = {
     }
 };
 ```
-上述代码中每次调用**getComponent**获取到的constant组件都是**{TYPE: 'pc'}**的。
+上述代码中每次调用**getComponent**获取到的constant组件都是**{TYPE: 'pc'}**。
 
 ## 组件实例化方式
 
@@ -378,9 +378,9 @@ let config = {
     }
 };
 ```
-## 组件异步加载
+## 组件模块异步加载
 
-组件异步加载是指声明组件配置时，组件对应的脚本模块还未下载，在获取组件实例时，uioc会利用当前环境支持的模块加载器动态加载组件的模块，再进行实例化。在组件配置中通过module配置项配置模块id来开启组件的异步加载。
+组件模块异步加载是指声明组件配置时，组件对应的脚本模块还未下载，在获取组件实例时，uioc会利用当前环境支持的模块加载器动态加载组件的模块，再进行实例化。在组件配置中通过module配置项配置模块id来开启组件的异步加载。
 
 ```javascript
 let config = {
@@ -402,4 +402,30 @@ let config = {
 
 基于uioc的异步加载特性我们可以很轻松的针对浏览器做模块的懒加载，增量更新等基于异步的优化策略。
 
-## 自定义Provider
+## 自定义模块加载器
+
+在组件模块异步加载一节中，说到uioc利用了当前环境支持的模块加载器加载组件的模块，当前版本的uioc默认使用了AMD规范的**require**接口来加载模块，同时对NodeJS环境做了到AMD规范的非侵入性适配。
+
+在实际场景中，除了AMD规范外，还有CMD，es6 module等场景，uioc未来逐渐对形成统一共识的模块规范做适配，同时也为了满足各种不同的模块场景，uioc允许使用者自定义模块加载器，**自定义的uioc模块加载器需要符合AMD规范的require签名**。
+
+有两种方式设置自定义的模块加载器：
+1. 通过在uioc的配置中配置loader。
+2. 调用uioc容器实例的setLoaderFunction方法设置。
+
+```javascript
+let customLoader = (ids, cb) => {
+    console.log('custom loader':, ids);
+    window.require(ids, cb);
+};
+let config = {
+    loader: customLoader,
+    components: {
+       // ....
+    }
+};
+
+// 或者调用uioc实例setLoaderFunction方法设置
+// ioc.setLoaderFunction(customLoader);
+```
+
+上述代码中简单演示了自定义loader的设置和编写，在每次异步获取组件模块时，都会打印当前模块id。
