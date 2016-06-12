@@ -429,3 +429,38 @@ let config = {
 ```
 
 上述代码中简单演示了自定义loader的设置和编写，在每次异步获取组件模块时，都会打印当前模块id。
+
+## 匿名组件配置
+
+匿名组件配置允许使用者在声明组件依赖（构造函数/属性）时，通过简单的方式继承已有的组件配置并加入新的配置或覆盖已有配置，该特性能够大大减少新组件的声明需要并一定程度的减少配置代码。
+
+匿名组件配置通过在依赖配置中用**$import**关键字声明，$import后跟要继承的组件id:
+
+```javascript
+let config = {
+    components: {
+        service: {
+            creator(url) {},
+            args: ['/api/entity'],
+            properties: {
+                method: 'get'
+            }
+        },
+        model: {
+            module: 'app/Model',
+            args: [{$ref: 'service'}]
+        },
+        listModel: {
+            module: 'app/ListModel',
+            args: [
+                {
+                    $import: 'service',
+                    args: ['/api/list']
+                }
+            ]
+        }
+
+    }
+};
+```
+上述代码中model的构造函数依赖了service组件，listModel则依赖一个匿名组件，其配置继承于service，但构造函数依赖有自己的定制。如果不用匿名组件配置特性，则较为繁琐：需要显示声明一个大部分配置与service组件一样的新组件，并在listModel的构造函数依赖中声明对新组件的依赖。
