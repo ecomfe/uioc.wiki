@@ -15,19 +15,19 @@ class List {
 }
 
 let config = {
-	components: {
-		list: {
-                    creator: List,
-			args: [‘list’, {$ref: ‘listModel’}]
-		}
-	}
+    components: {
+        list: {
+            creator: List,
+            args: ['list', {$ref: 'listModel'}]
+        }
+    }
 };
 ```
+
 上述代码声明了list组件的构造函数依赖有两个：
 
-第一个参数依赖为普通依赖，值为’list’。
-
-第二参数依赖为组件依赖，通过**$ref**关键字指名list构造函数第二个参数依赖为一个listModel组件。依赖的类型会在后面详细介绍。
+1. 第一个参数依赖为普通依赖，值为'list'。
+2. 第二参数依赖为组件依赖，通过**$ref**关键字指名list构造函数第二个参数依赖为一个listModel组件。依赖的类型会在后面详细介绍。
 
 ### 属性/接口注入
 
@@ -71,22 +71,22 @@ uioc会根据声明创建对应的依赖，按照以下步骤将依赖注入给�
 
 1. 若属性依赖声明中带有**$setter**关键字，uioc将对实例调用**$setter**关键字声明的接口，将依赖作为参数传入，返回。
 2. 若属性依赖声明未带有$setter关键字，则uioc将查找属性名称对应的setter方法(set${Name})，将依赖作为参数传入，返回。
-3. 若实例不存在属性setter，则直接通过赋值的方式将依赖注入给实例： instance.propertyName = propertyValue
+3. 若实例不存在属性setter，则直接通过赋值的方式将依赖注入给实例： `instance.propertyName = propertyValue`
 
-以上面代码来说：list组件通过properties声明了3个属性依赖：name, view,  context。
+以上面代码来说：list组件通过properties声明了3个属性依赖：`name`, `view`, `context`。
 
-name属性为普通依赖，根据属性注入策略，会直接通过instance.name = ‘list’ 赋值给实例；
+`name`属性为普通依赖，根据属性注入策略，会直接通过 `instance.name = 'list'` 赋值给实例；
 
-view属性为组件依赖，依赖listView组件，根据注入策略会先查找是否实例是否存在setView方法，
-若存在则会调用 instance.setView(listView)注入listView组件，若不存在则通过instance.view = listView 注入。
+`view`属性为组件依赖，依赖listView组件，根据注入策略会先查找是否实例是否存在setView方法，
+若存在则会调用 `instance.setView(listView)` 注入listView组件，若不存在则通过 `instance.view = listView` 注入。
 
-context属性为组件依赖，依赖listContext组件，根据注入策略，声明了$setter，则会通过instance.setCurrentContext(listView)注入listContext组件。
+`context`属性为组件依赖，依赖listContext组件，根据注入策略，声明了$setter，则会通过 `instance.setCurrentContext(listView)` 注入listContext组件。
 
 ### 自动注入
 
 为了简化手动的依赖配置，uioc提供了在属性层面上自动发现并注入依赖的功能，即无需在properties显示声明每个属性/接口依赖，自动注入最终会转化为属性/接口注入。
 
-在组件配置中声明auto:true打开对当前组件的自动注入功能：
+在组件配置中声明`auto: true`打开对当前组件的自动注入功能：
 
 ```javascript
 class List {
@@ -115,17 +115,17 @@ let config = {
                 name: 'list'
             }
         },
-       name: {
+        name: {
             creator() {}   
-       }
-       view: {
-           creator: class View {}
-       }
+        }
+        view: {
+            creator: class View {}
+        }
     }
 };
 ```
 
-上述代码中，在list上配置了auto:true开启了自动注入功能。
+上述代码中，在list上配置了`auto: true`开启了自动注入功能。
 
 #### 自动注入步骤
 
@@ -136,20 +136,20 @@ let config = {
 上述代码中注册过的组件为list, name, view, 因此符合条件的依赖为name和view。
 
 3. 将从setter得到的依赖声明与组件配置中的properties进行合并，若有同名依赖，则采用properties中的依赖声明，最终合并为一份属性/接口依赖。
-上述代码中properties声明了name依赖，因此最终name的依赖配置以properties的为准，其值为’list’, 而不是注册过的name组件实例。
+上述代码中properties声明了name依赖，因此最终name的依赖配置以properties的为准，其值为'list', 而不是注册过的name组件实例。
 
 4. 根据第三步获得的依赖声明进行属性/接口注入。
 上述代码中最终会调用setView和setName方法注入view和name依赖。
 
-**注：由于js的类型动态性，暂时还无法做到在构造函数进行自动注入，但未来在decorator成熟时，可以通过decorator的方式声明自动注入**
+**注：由于js的弱类型特性，暂时还无法做到在构造函数进行自动注入，但未来在decorator成熟时，可以通过decorator的方式声明自动注入**
 
 ## 依赖类型
 
-### 普通类型依赖
+### 普通对象依赖
 
-普通类型依赖是指无需经过ioc管理，在配置阶段就可以确定值的依赖，主要用于组件的简单配置场景。
+普通对象依赖是指无需经过ioc管理，在配置阶段就可以确定值的依赖，主要用于组件的简单配置场景。
 
-如下list组件构造函数的第一个参数依赖为普通类型依赖，其值为’list’，属性name也是值为’list’的普通类型依赖。
+如下list组件构造函数的第一个参数依赖为普通对象依赖，其值为'list'，属性name也是值为'list'的普通对象依赖。
 
 ```javascript
 let config = {
@@ -166,9 +166,9 @@ let config = {
 };
 ```
 
-### 组件类型依赖
+### 组件引用依赖
 
-组件类型依赖是指在uioc注册过的那些组件，在依赖配置中通过**$ref**关键字声明组件类型依赖，uioc容器会在获取组件阶段根据依赖配置创建组件需要的依赖实例，再按照注入流程注入。组件类型依赖适用于大多数的场景。
+组件引用依赖是指在uioc注册过的那些组件，在依赖配置中通过**$ref**关键字声明组件引用依赖，uioc容器会在获取组件阶段根据依赖配置创建组件需要的依赖实例，再按照注入流程注入。组件类型依赖适用于大多数的场景。
 
 以下代码中，list组件声明了2个组件类型依赖：listModel, listView，listModel会在list构造函数调用时被实例化然后作为参数传入，而listView则是在属性注入阶段被实例化然后注入。
 
@@ -189,7 +189,7 @@ let config = {
 
 ### 集合类型依赖
 
-集合类型依赖是指依赖为数组或字典的类型，集合每个元素是普通类型依赖和组件类型依赖之一。适用于依赖为集合的场景。
+集合类型依赖是指依赖为数组或字典的类型，集合每个元素是普通对象依赖和组件引用依赖之一。适用于依赖为集合的场景。
 
 #### 数组集合依赖
 
@@ -202,6 +202,7 @@ class Service {
         this.datasources = datasources;
         this.middleware = [];
     }
+
     setMiddleware(middleware) {
         this.middleware = middleware;
     }
@@ -235,9 +236,10 @@ let config = {
     }
 };
 ```
+
 如上代码，service组件声明了在构造期需要一个数组依赖作为第二个参数传入，同时组件属性middleware也声明为一个数组依赖。
 
-在数组依赖的每个元素中又可以继续声明每个元素的依赖配置，如在middleware集合依赖中，第一个元素为组件类型依赖，第二个为普通类型依赖。
+在数组依赖的每个元素中又可以继续声明每个元素的依赖配置，如在middleware集合依赖中，第一个元素为组件引用依赖，第二个为普通对象依赖。
 
 在获取service组件实例后，每个实例的datasources与middleware均是一个数组，uioc将根据对应的集合依赖配置设置好每个元素值。
 
@@ -251,6 +253,7 @@ class ServiceFactory {
         this.services = serviceCollection;
     }
 }
+
 let config = {
     components: {
         serviceFactory: {
@@ -301,6 +304,7 @@ let config = {
     }
 };
 ```
+
 上述代码中每次调用**getComponent**获取到的list组件都是**不同**的。
 
 **注：不同于服务端，在前端更多的是多例场景**
@@ -323,6 +327,7 @@ let config = {
     }
 };
 ```
+
 上述代码中每次调用**getComponent**获取到的list组件都是**相同**的。
 
 ### 静态static
@@ -341,6 +346,7 @@ let config = {
     }
 };
 ```
+
 上述代码中每次调用**getComponent**获取到的constant组件都是**{TYPE: 'pc'}**。
 
 ## 组件实例化方式
@@ -378,6 +384,7 @@ let config = {
     }
 };
 ```
+
 ## 组件模块异步加载
 
 组件模块异步加载是指声明组件配置时，组件对应的脚本模块还未下载，在获取组件实例时，uioc会利用当前环境支持的模块加载器动态加载组件的模块，再进行实例化。在组件配置中通过module配置项配置模块id来开启组件的异步加载。
@@ -406,7 +413,7 @@ let config = {
 
 在组件模块异步加载一节中，说到uioc利用了当前环境支持的模块加载器加载组件的模块，当前版本的uioc默认使用了AMD规范的**require**接口来加载模块，同时对NodeJS环境做了到AMD规范的非侵入性适配。
 
-在实际场景中，除了AMD规范外，还有CMD，es6 module等场景，uioc未来逐渐对形成统一共识的模块规范做适配，同时也为了满足各种不同的模块场景，uioc允许使用者自定义模块加载器，**自定义的uioc模块加载器需要符合AMD规范的require签名**。
+在实际场景中，除了AMD规范外，还有CMD，ES6 module等场景，uioc未来逐渐对形成统一共识的模块规范做适配，同时也为了满足各种不同的模块场景，uioc允许使用者自定义模块加载器，**自定义的uioc模块加载器需要符合AMD规范的require签名**。
 
 有两种方式设置自定义的模块加载器：
 1. 通过在uioc的配置中配置loader。
@@ -463,4 +470,5 @@ let config = {
     }
 };
 ```
+
 上述代码中model的构造函数依赖了service组件，listModel则依赖一个匿名组件，其配置继承于service，但构造函数依赖有自己的定制。如果不用匿名组件配置特性，则较为繁琐：需要显示声明一个大部分配置与service组件一样的新组件，并在listModel的构造函数依赖中声明对新组件的依赖。
