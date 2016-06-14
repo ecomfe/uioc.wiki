@@ -417,6 +417,7 @@ let config = {
 
 有两种方式设置自定义的模块加载器：
 1. 通过在uioc的配置中配置loader。
+
 2. 调用uioc容器实例的setLoaderFunction方法设置。
 
 ```javascript
