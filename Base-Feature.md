@@ -416,6 +416,7 @@ let config = {
 在实际场景中，除了AMD规范外，还有CMD，ES6 module等场景，uioc未来逐渐对形成统一共识的模块规范做适配，同时也为了满足各种不同的模块场景，uioc允许使用者自定义模块加载器，**自定义的uioc模块加载器需要符合AMD规范的require签名**。
 
 有两种方式设置自定义的模块加载器：
+
 1. 通过在uioc的配置中配置loader。
 
 2. 调用uioc容器实例的setLoaderFunction方法设置。
