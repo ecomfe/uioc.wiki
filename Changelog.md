@@ -1,4 +1,4 @@
-## 1.0.0-beta.1
+## 1.0.0-beta.x
 
 1. es6 下对外不暴露 default export， 全部以named export的形式暴露
 
@@ -34,7 +34,7 @@ var config = {
 
 
 
-## 1.0.0-alpha.1
+## 1.0.0-alpha.x
 
 1. [IoC#getComponent](https://doc.esdoc.org/github.com/ecomfe/uioc/class/src/main.js~IoC.html#instance-method-getComponent) 签名变更。
 
