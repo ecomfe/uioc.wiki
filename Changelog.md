@@ -36,7 +36,7 @@ var config = {
 
 ## 1.0.0-alpha.x
 
-1. [IoC#getComponent](https://doc.esdoc.org/github.com/ecomfe/uioc/class/src/main.js~IoC.html#instance-method-getComponent) 签名变更。
+1. [IoC#getComponent](https://doc.esdoc.org/github.com/ecomfe/uioc/class/src/IoC.js~IoC.html#instance-method-getComponent) 签名变更。
 
 2. [IoCConfig](https://doc.esdoc.org/github.com/ecomfe/uioc/typedef/index.html#static-typedef-IoCConfig) 支持plugins配置项
 
