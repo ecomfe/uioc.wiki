@@ -34,6 +34,71 @@ let config = {
 };
 ```
 
+## 组件实例的管理
+
+uioc 提供了三种组件实例管理功能：多例，单例，静态以满足绝大多数的场景需求。在组件配置中通过指定不同的scope值来标识。
+
+### 多例transient
+
+多例是指每次获取组件时，uioc容器都会调用配置的creator创建一个新的实例返回。
+
+在组件配置中设置**scope:'transient'**来声明组件是多例的，当然你也可以不用设置，scope的默认值就是'transient'。
+
+```javascript
+let config = {
+    components: {
+        list: {
+            creator: class List {},
+            scope: 'transient'
+        }
+    }
+};
+```
+
+上述代码中每次调用**getComponent**获取到的list组件都是**不同**的。
+
+**注：不同于服务端，在前端更多的是多例场景**
+
+### 单例singleton
+
+单例是指仅在第一次获取组件时，uioc容器会调用组件creator创建新的实例并缓存该实例，之后每次获取组件都会返回缓存的组件实例。
+
+在组件配置中设置**scope:'singleton'**来声明组件是单例的。
+
+调用容器的dispose方法销毁容器时，若单例组件带有**dispose**方法，uioc会调用该方法，可以在该方法内进行资源清理释放等操作。
+
+```javascript
+let config = {
+    components: {
+        list: {
+            creator: class List {},
+            scope: 'singleton'
+        }
+    }
+};
+```
+
+上述代码中每次调用**getComponent**获取到的list组件都是**相同**的。
+
+### 静态static
+
+静态是指creator是一个静态值，uioc容器在获取静态组件时，将直接返回组件配置的creator，而不是执行creator。通常用于一些常量和配置场景。
+
+在组件配置中设置**scope:'static'**来声明组件是静态的。
+
+```javascript
+let config = {
+    components: {
+        constant: {
+            creator: {TYPE: 'pc'},
+            scope: 'static'
+        }
+    }
+};
+```
+
+上述代码中每次调用**getComponent**获取到的constant组件都是**{TYPE: 'pc'}**。
+
 ## 依赖注入方式
 
 uioc提供了3种依赖注入方式以满足绝大多数场景的需要，以下分别介绍：
@@ -319,71 +384,6 @@ let config = {
 集合类型依赖本质上是一种简化配置的语法糖，使用者完全可以不用集合依赖而满足需要集合依赖的场景：使用者可以声明一个组件，该组件为一个数组或者字典，每项元素都是需要的依赖即可。
 
 **集合中的每个配置可以递归的继续声明为包括集合类型在内的任意依赖类型，但要注意在集合依赖类型中递归嵌套集合依赖类型会有一定的性能影响，在非必要的时候建议不要对集合依赖嵌套过深**
-
-## 组件实例的管理
-
-uioc 提供了三种组件实例管理功能：多例，单例，静态以满足绝大多数的场景需求。在组件配置中通过指定不同的scope值来标识。
-
-### 多例transient
-
-多例是指每次获取组件时，uioc容器都会调用配置的creator创建一个新的实例返回。
-
-在组件配置中设置**scope:'transient'**来声明组件是多例的，当然你也可以不用设置，scope的默认值就是'transient'。
-
-```javascript
-let config = {
-    components: {
-        list: {
-            creator: class List {},
-            scope: 'transient'
-        }
-    }
-};
-```
-
-上述代码中每次调用**getComponent**获取到的list组件都是**不同**的。
-
-**注：不同于服务端，在前端更多的是多例场景**
-
-### 单例singleton
-
-单例是指仅在第一次获取组件时，uioc容器会调用组件creator创建新的实例并缓存该实例，之后每次获取组件都会返回缓存的组件实例。
-
-在组件配置中设置**scope:'singleton'**来声明组件是单例的。
-
-调用容器的dispose方法销毁容器时，若单例组件带有**dispose**方法，uioc会调用该方法，可以在该方法内进行资源清理释放等操作。
-
-```javascript
-let config = {
-    components: {
-        list: {
-            creator: class List {},
-            scope: 'singleton'
-        }
-    }
-};
-```
-
-上述代码中每次调用**getComponent**获取到的list组件都是**相同**的。
-
-### 静态static
-
-静态是指creator是一个静态值，uioc容器在获取静态组件时，将直接返回组件配置的creator，而不是执行creator。通常用于一些常量和配置场景。
-
-在组件配置中设置**scope:'static'**来声明组件是静态的。
-
-```javascript
-let config = {
-    components: {
-        constant: {
-            creator: {TYPE: 'pc'},
-            scope: 'static'
-        }
-    }
-};
-```
-
-上述代码中每次调用**getComponent**获取到的constant组件都是**{TYPE: 'pc'}**。
 
 ## 组件模块异步加载
 
