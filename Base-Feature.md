@@ -1,3 +1,39 @@
+## 组件实例化方式
+
+uioc支持使用构造函数或者工厂方法实例化组件，默认使用构造函数实例化，设置**isFactory**值为true时使用工厂方法。
+
+### 构造函数实例化
+
+构造函数实例化会在获取组件时，使用new操作符调用组件的creator，其返回值作为组件实例。
+
+```javascript
+let config = {
+    components: {
+        list: {
+            creator: class List {},
+            isFactory: false // 默认值，无需显示设置
+        }
+    }
+};
+```
+
+### 工厂方法实例化
+
+工厂方法实例化是指uioc在获取组件时，直接对组件的creator进行函数调用，其返回值作为组件实例。
+
+```javascript
+let config = {
+    components: {
+        list: {
+            creator: function () {
+                return {name: 'list'};
+            },
+            isFactory: true
+        }
+    }
+};
+```
+
 ## 依赖注入方式
 
 uioc提供了3种依赖注入方式以满足绝大多数场景的需要，以下分别介绍：
@@ -348,42 +384,6 @@ let config = {
 ```
 
 上述代码中每次调用**getComponent**获取到的constant组件都是**{TYPE: 'pc'}**。
-
-## 组件实例化方式
-
-uioc支持使用构造函数或者工厂方法实例化组件，默认使用构造函数实例化，设置**isFactory**值为true时使用工厂方法。
-
-### 构造函数实例化
-
-构造函数实例化会在获取组件时，使用new操作符调用组件的creator，其返回值作为组件实例。
-
-```javascript
-let config = {
-    components: {
-        list: {
-            creator: class List {},
-            isFactory: false // 默认值，无需显示设置
-        }
-    }
-};
-```
-
-### 工厂方法实例化
-
-工厂方法实例化是指uioc在获取组件时，直接对组件的creator进行函数调用，其返回值作为组件实例。
-
-```javascript
-let config = {
-    components: {
-        list: {
-            creator: function () {
-                return {name: 'list'};
-            },
-            isFactory: true
-        }
-    }
-};
-```
 
 ## 组件模块异步加载
 
