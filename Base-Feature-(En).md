@@ -273,7 +273,7 @@ let config = {
 
 ​As above, serviceFactory declares its serviceCollection property is a dictionary dependency, including 3 dependencies, i.e. list, token and log.
 
-​After acquiring a serviceFactory component, uioc will instantiate dependencies and assign to serviceCollection according to each dependency configuration of serviceCollection. Finally serviceCollection will be a JavaScript object passed to setServiceCollection. Eventually, we can operate on a serviceFactory instance as follows: serviceFactory.services.log(); serviceFactory.services.list().
+​After acquiring a serviceFactory component, uioc will instantiate dependencies and assign to serviceCollection according to each dependency configuration of serviceCollection. Finally serviceCollection will be a JavaScript object passed to setServiceCollection. Eventually, we can operate on a serviceFactory instance as follows: `serviceFactory.services.log(); serviceFactory.services.list()`.
 
 #### Summary of Collection Dependency
 
@@ -304,7 +304,7 @@ let config = {
 
 ​In above code, each time when invokes **getComponent**, the acquired list components are different.
 
-**Note: Different from server-side, transient cases are more often in front-end**
+**Note: Different from server-side, transient cases are more often in front-end.**
 
 ### Singleton
 
